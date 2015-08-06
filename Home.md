@@ -4,8 +4,7 @@
 
 An aerospace engineer's guide to Take to the Skies!
 
-* Git workflow
-  * We follow a strict [Git flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow/) process
+* [Git workflow](Git workflow)
 * [Git commit logs](Git commit logs)
 * [Haxe](Haxe)
 * [Angular](Angular)
