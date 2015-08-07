@@ -1,6 +1,6 @@
 # Controller
 
-- Controller should be just an **interlayer** between model and view. Try to make it as **thin** as possible.
+- Controller should be just an **interlayer** between model and view. Make it as **thin** as possible.
 - **Avoid business logic** in controller as much as possible. It should be moved to model.
 - Controller should **not care about presentation** or DOM manipulation. It should remain in the template if its simple, or moved to filters/directives for more complex dom manipulation.
 - Controller may communicate with other controllers using method invocation (possible when children wants to communicate with parent) or `$emit`, `$broadcast` and `$on` methods. The emitted and broadcasted messages should be kept to a minimum.
@@ -27,7 +27,7 @@ When doing bidirectional binding (ng-model) make sure you don't bind directly to
 - Model should encapsulate the application’s data and provide an **API** to access and manipulate that data.
 - Isolating unit logic in the model makes it easier to locate, update, and maintain.
 - Model can use methods of more other general/global models that are common to the whole application.
-- Avoid composition of other models into your model using dependency injection if it is not really dependent, to decrease components coupling and increase unit **testability** and **usability**.
+- Avoid composition of other models into the model using dependency injection if it is not really dependent, to decrease components coupling and increase unit **testability** and **usability**.
 - Do not use event listeners in models. It makes them harder to test and generally kills models in terms of single-responsibility-principle.
 
 ## Model Implementation
@@ -142,9 +142,9 @@ module.exports = ('CarResource') ->
 
 Global Model
 
-In general try to avoid such situations and design your models properly thus it can be injected into controller and used in your view.
+In general avoid situations that would require a global model and design models properly so that it can be injected into controllers and used in views.
 
-In particular cases some methods require global accessibility within application. To make it possible you can define a `common` property in `$rootScope` and bind it to _commonModel_ during application bootstrap:
+In particular cases some methods require global accessibility within application. To make it possible,  define a `common` property in `$rootScope` and bind it to _commonModel_ during application bootstrap:
 ```
 angular.module 'app', ['app.common']
 .config () ->
@@ -152,9 +152,9 @@ angular.module 'app', ['app.common']
 .run ($rootScope, commonModel) ->
   $rootScope.common = commonModel
 ```
-All your global methods will live within `common` property and acts as a sort of namespace.
+All global methods will live within `common` property and acts as a sort of namespace.
 
-Do not define any methods directly in your `$rootScope`. This can lead to unexpected behavior when used with ngModel directive within your view scope, generally littering your scope and leads to scope methods overriding issues.
+Do not define any methods directly in `$rootScope`. This can lead to unexpected behavior when used with ngModel directive within view scope, generally littering scope and leads to scope methods overriding issues.
 
 ---
 
