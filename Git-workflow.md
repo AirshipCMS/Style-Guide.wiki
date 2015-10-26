@@ -20,12 +20,12 @@ Once a feature is completed (and merged into master), the feature branch will be
 ### Long Format
 
 We follow a rough convention for commit messages that is designed to answer two questions: what changed and why.  
-The subject line should feature the what and the body of the commit should describe the why, in present tense form.  
+The subject line should feature the what and the body of the commit should describe the why, in imperative mood.  
 We use project specific tags in the header and reference issue numbers in the footer.  
 
 example:
 ```
-[DB] adds new AerostatTags schema
+[DB] Add new AerostatTags schema
 
 AerostatTags is a schema for
 the join table "aerostat_tags"
@@ -55,7 +55,7 @@ Use the short format only if the entire log fits on one line (70 characters, wit
 example:
 ```
 [LAB] AIR-138 tests AerostatTag model
-[LAB] tests AerostatTag model resolves AIR-138
+[LAB] Test AerostatTag model resolves AIR-138
 ```
 
 The format can be described more formally as follows:
